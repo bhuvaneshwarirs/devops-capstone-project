@@ -19,28 +19,23 @@ This project demonstrates an end-to-end DevOps CI/CD pipeline using Jenkins, Doc
 
 1. Clone the repository
 
-bash
 git clone https://github.com/bhuvaneshwarirs/devops-capstone-project.git
 cd devops-capstone-project
 
-
 2. Install dependencies
 
-bash
 pip install -r requirements.txt
 
 3. Run the application
 
-bash
 python app.py
+
 Open http://localhost:5000 in your browser.
 
 4. Run using Docker
 
-bash
 docker build -t devops-capstone-project .
 docker run -d -p 5000:5000 devops-capstone-project
-
 
 **CI/CD Flow**
 
