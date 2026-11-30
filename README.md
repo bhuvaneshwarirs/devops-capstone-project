@@ -24,3 +24,5 @@ Code is pushed to GitHub. Jenkins will build and test the application, create a 
 
 **Monitoring and Backup**
 Prometheus and Grafana will be used for monitoring. Bash scripts and Cron will be used for automatic backups.
+
+Automatic webhook testing.
