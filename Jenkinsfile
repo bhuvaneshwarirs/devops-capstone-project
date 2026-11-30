@@ -47,8 +47,7 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     sh '''
-                        docker login -u "$DOCKER_USER" \
-                        --password-stdin <<< "$DOCKER_PASS"
+                        printf '%s' "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
 
                         docker tag $DOCKER_IMAGE \
                         $DOCKER_USER/$DOCKER_IMAGE:latest
@@ -65,21 +64,22 @@ pipeline {
             steps {
                 echo 'Deploying application to App EC2'
 
-                sshagent(['app-server-ssh']) {
+                sshagent(credentials: ['app-server-ssh']) {
                     withCredentials([usernamePassword(
                         credentialsId: 'dockerhub-creds',
                         usernameVariable: 'DOCKER_USER',
                         passwordVariable: 'DOCKER_PASS'
                     )]) {
                         sh '''
-                            ssh ubuntu@$APP_SERVER "
+                            ssh -o StrictHostKeyChecking=yes ubuntu@$APP_SERVER "
+                                set -e
                                 sudo docker pull $DOCKER_USER/$DOCKER_IMAGE:latest
                                 sudo docker rm -f capstone-app || true
                                 sudo docker run -d \
-                                --name capstone-app \
-                                --restart unless-stopped \
-                                -p 80:5000 \
-                                $DOCKER_USER/$DOCKER_IMAGE:latest
+                                    --name capstone-app \
+                                    --restart unless-stopped \
+                                    -p 80:5000 \
+                                    $DOCKER_USER/$DOCKER_IMAGE:latest
                             "
                         '''
                     }
